@@ -1,0 +1,56 @@
+﻿@page "/add"
+@using BL
+@using DL.Model
+@rendermode InteractiveServer
+@inject NavigationManager NavigationManager;
+@inject RentalService RentalService;
+<h3>Add</h3>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input class="form-control" placeholder="Naziv" @bind="rental.Customer" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="text" placeholder="Car Model"
+               @bind="rental.CarModel" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="datetime" placeholder="StartDate"
+               @bind="rental.StartDate" />
+    </div>
+   
+    <div class="col-md-2">
+        <input class="form-control" type="number" placeholder="Dana"
+               @bind="rental.Days" />
+    </div>
+        
+    <div class="col-md-2">
+        <input class="form-control" type="number" placeholder="Price Per Day"
+               @bind="rental.PricePerDay" />
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary" @onclick="SaveRental">Dodaj</button>
+    </div>
+</div>
+
+@code {
+    private Rental rental = new Rental
+        {
+        StartDate = DateTime.Now,
+        Days = 1
+        };
+
+    private void SaveRental()
+    {
+        try
+        {
+            RentalService.AddRental(rental);
+            NavigationManager.NavigateTo("/renthub");
+        }
+        catch
+        {
+            // Handle exception (e.g., show error message)
+        }
+    }
+}

@@ -1,0 +1,10 @@
+CREATE TABLE [dbo].Rentals
+(
+    [IdRental] INT NOT NULL IDENTITY(1,1), 
+    [Customer] NVARCHAR(50) NOT NULL, 
+    [CarModel] NVARCHAR(50) NOT NULL, 
+    [StartDate] DATETIME2 NOT NULL, 
+    [Days] INT NOT NULL, 
+    [PricePerDay] DECIMAL(10, 2) NOT NULL, 
+    CONSTRAINT [PK_Rentals] PRIMARY KEY ([IdRental])
+)
